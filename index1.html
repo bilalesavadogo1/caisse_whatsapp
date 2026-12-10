@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12345a">
+<title>GANSORE Électro Service | Commande en ligne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#12345a;--primary-dark:#0b2542;--bg:#f5f7fa;--white:#fff;--text:#172b42;--muted:#718096;--border:#e5eaf0;--green:#16803d;--red:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);padding-bottom:90px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.container{width:100%;max-width:1150px;margin:auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--border)}
+.header-content{padding:19px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:18px;font-weight:800;color:var(--primary)}
+.logo span{display:block;font-size:10px;letter-spacing:1.8px;color:var(--muted);margin-top:5px}
+.status{font-size:11px;font-weight:700;padding:8px 12px;border-radius:30px;background:#dcfce7;color:var(--green);white-space:nowrap}
+.status.closed{background:#fee2e2;color:var(--red)}
+.hero{background:var(--primary);color:#fff;padding:43px 0}
+.hero h1{font-size:clamp(26px,5vw,39px);line-height:1.2;margin-bottom:14px}
+.hero p{color:#dce7f3;line-height:1.75;font-size:14px;max-width:660px}
+.location{margin-top:16px;font-size:12px;color:#dce7f3}
+.catalogue{padding:35px 0}
+.section-title{font-size:23px;margin-bottom:8px}
+.section-subtitle{color:var(--muted);font-size:13px;margin-bottom:20px;line-height:1.6}
+.search-box{width:100%;padding:14px;border:1px solid var(--border);border-radius:10px;outline:none;background:#fff;font-size:14px;margin-bottom:18px}
+.search-box:focus,.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary)}
+.categories{display:flex;gap:9px;overflow-x:auto;padding-bottom:17px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.category-btn{border:1px solid var(--border);background:#fff;color:var(--text);padding:10px 16px;border-radius:30px;white-space:nowrap;font-size:12px;font-weight:600}
+.category-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.product-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:11px;min-width:0}
+.product-image{height:135px;border-radius:9px;background:#e8eef5;display:flex;justify-content:center;align-items:center;overflow:hidden;margin-bottom:12px;color:var(--primary);font-size:40px;font-weight:800}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-card h3{font-size:14px;margin-bottom:7px}
+.product-description{font-size:11px;line-height:1.55;color:var(--muted);min-height:34px}
+.variant-select{width:100%;padding:10px;margin-top:11px;border:1px solid var(--border);border-radius:7px;background:#fff;font-size:12px}
+.price{font-size:14px;font-weight:800;color:var(--primary);margin:12px 0}
+.add-controls{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.quantity-control{display:flex;align-items:center;gap:7px}
+.quantity-control button{width:27px;height:27px;border:1px solid var(--border);background:#fff;border-radius:6px;font-weight:700}
+.quantity-control span{font-size:12px;font-weight:700}
+.add-btn{background:var(--primary);color:#fff;border:0;border-radius:7px;padding:10px 11px;font-size:11px;font-weight:700}
+.add-btn:disabled{opacity:.4;cursor:not-allowed}
+.no-products{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px 10px}
+.how-it-works{background:#fff;padding:38px 0}
+.steps{display:grid;grid-template-columns:1fr;gap:16px;margin-top:22px}
+.step{padding:19px;border:1px solid var(--border);border-radius:10px}
+.step-number{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#e8eef5;color:var(--primary);font-weight:800;margin-bottom:13px}
+.step h3{font-size:15px;margin-bottom:8px}
+.step p{font-size:13px;color:var(--muted);line-height:1.6}
+footer{background:var(--primary-dark);color:#fff;padding:32px 0}
+footer h3{font-size:17px;margin-bottom:12px}
+footer p{font-size:12px;color:#d0dbe7;line-height:1.9}
+.cart-bar{position:fixed;z-index:100;bottom:0;left:0;right:0;background:#fff;padding:12px 18px;border-top:1px solid var(--border);box-shadow:0 -4px 20px #0000000d}
+.cart-bar-content{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cart-info strong{display:block;font-size:15px}.cart-info small{color:var(--muted);font-size:11px}
+.cart-open{background:var(--primary);color:#fff;border:0;border-radius:9px;padding:13px 18px;font-weight:700;font-size:12px}
+.overlay{position:fixed;inset:0;z-index:200;background:#0007;display:none}.overlay.show{display:block}
+.drawer{position:fixed;z-index:201;bottom:0;left:0;right:0;background:#fff;border-radius:18px 18px 0 0;padding:21px 18px;max-height:91vh;overflow-y:auto;transform:translateY(110%);transition:transform .25s ease}
+.drawer.show{transform:translateY(0)}
+.drawer-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.drawer-header h2{font-size:20px}
+.close-btn{border:0;background:#f0f2f5;width:35px;height:35px;border-radius:50%;font-size:19px}
+.cart-items{border-bottom:1px solid var(--border);padding-bottom:13px;margin-bottom:15px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0}
+.cart-item h4{font-size:13px;line-height:1.5}.cart-item small{color:var(--muted);font-size:11px}
+.remove-btn{border:0;color:var(--red);background:transparent;font-size:11px;margin-top:4px}
+.total-line{display:flex;justify-content:space-between;margin:11px 0;font-size:13px}
+.total-line.final{border-top:1px solid var(--border);padding-top:14px;font-weight:800;font-size:16px}
+.form-group{margin-top:14px}
+.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.form-group input,.form-group select,.form-group textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;outline:none;background:#fff}
+.form-group textarea{min-height:72px;resize:vertical}
+.delivery-note{background:#eef4fa;padding:11px;border-radius:8px;color:var(--primary);font-size:11px;line-height:1.6;margin-top:11px}
+.whatsapp-btn{width:100%;background:#16803d;color:#fff;border:0;padding:15px;border-radius:9px;margin-top:19px;font-size:14px;font-weight:800}
+.whatsapp-btn:disabled{opacity:.5;cursor:not-allowed}
+.empty-cart{text-align:center;padding:22px;color:var(--muted);font-size:13px}
+@media(min-width:650px){.products-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}.product-image{height:170px}.steps{grid-template-columns:repeat(3,1fr)}.drawer{top:0;bottom:0;left:auto;right:0;width:450px;max-height:100vh;border-radius:0;transform:translateX(110%)}.drawer.show{transform:translateX(0)}.hero{padding:60px 0}}
+@media(min-width:950px){.products-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container header-content">
+    <div class="logo">GANSORE ÉLECTRO SERVICE<span>ÉLECTROMÉNAGER & MOBILIER</span></div>
+    <div id="shopStatus" class="status">Vérification...</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Équipez votre maison au meilleur prix.</h1>
+    <p>Découvrez nos matelas confort, spéciaux et médicaux, nos chaises, réfrigérateurs et autres équipements. Nous servons les habitants de Ouahigouya et des localités environnantes.</p>
+    <div class="location">Boutique à Ouahigouya, face à l'hôtel de l'Amitié.</div>
+  </div>
+</section>
+
+<main>
+<section class="catalogue">
+  <div class="container">
+    <h2 class="section-title">Notre catalogue</h2>
+    <p class="section-subtitle">Choisissez vos produits, sélectionnez l'épaisseur des matelas et ajoutez vos articles au panier.</p>
+    <input type="search" id="searchInput" class="search-box" placeholder="Rechercher un produit...">
+    <div class="categories" id="categories"></div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<section class="how-it-works">
+  <div class="container">
+    <h2 class="section-title">Comment ça marche ?</h2>
+    <p class="section-subtitle">Commandez simplement depuis votre téléphone.</p>
+    <div class="steps">
+      <div class="step"><div class="step-number">01</div><h3>Choisissez vos produits</h3><p>Parcourez le catalogue, choisissez les articles et l'épaisseur souhaitée pour les matelas.</p></div>
+      <div class="step"><div class="step-number">02</div><h3>Validez votre commande</h3><p>Renseignez vos coordonnées et choisissez la livraison ou le retrait en boutique.</p></div>
+      <div class="step"><div class="step-number">03</div><h3>Confirmez sur WhatsApp</h3><p>Votre commande est transmise directement à GANSORE Électro Service pour confirmation.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <h3>GANSORE Électro Service</h3>
+    <p>Adresse : Ouahigouya, face à l'hôtel de l'Amitié.<br>Téléphone / WhatsApp : +226 55 36 88 00<br>Horaires : lundi au samedi, 08h00 – 22h00.<br>Dimanche : fermé.</p>
+    <p style="margin-top:18px">© <span id="year"></span> GANSORE Électro Service. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<div class="cart-bar">
+  <div class="cart-bar-content">
+    <div class="cart-info"><strong id="cartTotal">0 FCFA</strong><small id="cartCount">0 article</small></div>
+    <button class="cart-open" onclick="openCart()">Voir mon panier</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header"><h2>Votre commande</h2><button class="close-btn" onclick="closeCart()" aria-label="Fermer">×</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div id="checkoutContent">
+    <div class="total-line"><span>Sous-total</span><strong id="subtotal">0 FCFA</strong></div>
+    <div class="total-line"><span>Livraison</span><strong id="deliveryCost">0 FCFA</strong></div>
+    <div class="total-line final"><span>Total à payer</span><strong id="finalTotal">0 FCFA</strong></div>
+
+    <div class="form-group"><label for="deliveryMode">Mode de réception</label><select id="deliveryMode"><option value="delivery">Livraison</option><option value="pickup">Retrait en boutique</option></select></div>
+    <div class="form-group" id="zoneGroup"><label for="deliveryZone">Zone de livraison</label><select id="deliveryZone"><option value="city">Ouahigouya</option><option value="outside">Hors de Ouahigouya</option></select></div>
+    <div class="form-group" id="fuelGroup" style="display:none"><label for="fuelFee">Frais d'essence estimés (FCFA)</label><input type="number" id="fuelFee" min="0" step="100" value="0"></div>
+    <div class="delivery-note" id="deliveryNote">Livraison gratuite dans la ville de Ouahigouya.</div>
+    <div class="form-group"><label for="customerName">Votre nom complet *</label><input type="text" id="customerName" placeholder="Votre nom"></div>
+    <div class="form-group"><label for="customerPhone">Votre numéro de téléphone *</label><input type="tel" id="customerPhone" placeholder="Ex. : 70123456"></div>
+    <div class="form-group" id="addressGroup"><label for="customerAddress">Adresse de livraison *</label><input type="text" id="customerAddress" placeholder="Quartier, secteur, repère..."></div>
+    <div class="form-group"><label for="customerNote">Remarque (facultatif)</label><textarea id="customerNote" placeholder="Précisions sur votre commande..."></textarea></div>
+    <button class="whatsapp-btn" id="orderBtn" onclick="sendOrder()">Commander sur WhatsApp</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIG : toutes les informations modifiables du commerce
+   ========================================================= */
+const CONFIG = {
+  name: "GANSORE Électro Service",
+  // Numéro WhatsApp au format international, sans + ni espaces.
+  phone: "22655368800",
+  currency: "FCFA",
+  timezone: "Africa/Ouagadougou",
+
+  // 0 = dimanche, 1 = lundi ... 6 = samedi.
+  openingHours: {
+    0: null,
+    1: {open: 8, close: 22},
+    2: {open: 8, close: 22},
+    3: {open: 8, close: 22},
+    4: {open: 8, close: 22},
+    5: {open: 8, close: 22},
+    6: {open: 8, close: 22}
+  },
+
+  delivery: {
+    cityName: "Ouahigouya",
+    cityFee: 0,
+    // Le client peut saisir ici une estimation des frais hors ville.
+    outsideMessage: "Hors de Ouahigouya, les frais d'essence sont à convenir avec la boutique."
+  },
+
+  categories: ["Tous", "Matelas", "Chaises", "Électroménager", "Autres"],
+
+  // Pour chaque photo, déposez le fichier indiqué dans le dossier images/.
+  // Remplacez null par un prix en FCFA lorsque le prix est connu.
+  products: [
+    {
+      id: 1, name: "Matelas confort", category: "Matelas",
+      description: "Matelas confortable pour un sommeil agréable.",
+      image: "images/matelas-confort.jpg", initial: "M",
+      variants: [
+        {thickness: "20 cm", price: 50000},
+        {thickness: "25 cm", price: 60000},
+        {thickness: "30 cm", price: 75000}
+      ]
+    },
+    {
+      id: 2, name: "Matelas spécial", category: "Matelas",
+      description: "Matelas spécial pour un confort renforcé.",
+      image: "images/matelas-special.jpg", initial: "M",
+      variants: [
+        {thickness: "20 cm", price: null},
+        {thickness: "25 cm", price: null},
+        {thickness: "30 cm", price: null}
+      ]
+    },
+    {
+      id: 3, name: "Matelas médical", category: "Matelas",
+      description: "Matelas médical pour un meilleur soutien.",
+      image: "images/matelas-medical.jpg", initial: "M",
+      variants: [
+        {thickness: "20 cm", price: null},
+        {thickness: "25 cm", price: null},
+        {thickness: "30 cm", price: null}
+      ]
+    },
+    {
+      id: 4, name: "Chaise", category: "Chaises",
+      description: "Chaise pratique pour la maison et le bureau.",
+      image: "images/chaises.jpg", initial: "C", price: 6000
+    },
+    {
+      id: 5, name: "Réfrigérateur", category: "Électroménager",
+      description: "Réfrigérateur pour conserver vos aliments.",
+      image: "images/frigo.jpg", initial: "R", price: 150000
+    }
+  ]
+};
+
+/* Panier sauvegardé localement sur l'appareil du client. */
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("gansore_cart")) || {}; }
+catch (error) { cart = {}; }
+let activeCategory = "Tous";
+let selectedVariants = {};
+
+function money(value) {
+  return new Intl.NumberFormat("fr-FR").format(value) + " " + CONFIG.currency;
+}
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+  })[c]);
+}
+function saveCart() {
+  localStorage.setItem("gansore_cart", JSON.stringify(cart));
+}
+
+/* Horaires : heure locale du Burkina Faso, même si le client est ailleurs. */
+function getShopTime() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: CONFIG.timezone, weekday: "short",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date());
+  const values = {};
+  parts.forEach(part => values[part.type] = part.value);
+  const days = {Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6};
+  return {day:days[values.weekday], hour:Number(values.hour), minute:Number(values.minute)};
+}
+function isShopOpen() {
+  const t = getShopTime();
+  const schedule = CONFIG.openingHours[t.day];
+  if (!schedule) return false;
+  const now = t.hour * 60 + t.minute;
+  return now >= schedule.open * 60 && now < schedule.close * 60;
+}
+function updateStatus() {
+  const status = document.getElementById("shopStatus");
+  status.textContent = isShopOpen() ? "Ouvert actuellement" : "Fermé actuellement";
+  status.classList.toggle("closed", !isShopOpen());
+}
+
+/* Catégories et catalogue */
+function renderCategories() {
+  document.getElementById("categories").innerHTML = CONFIG.categories.map(category => `
+    <button class="category-btn ${activeCategory === category ? "active" : ""}"
+      onclick="selectCategory('${escapeHTML(category)}')">${escapeHTML(category)}</button>
+  `).join("");
+}
+function selectCategory(category) {
+  activeCategory = category;
+  renderCategories();
+  renderProducts();
+}
+function productKey(product, variantIndex = 0) {
+  return product.variants ? `${product.id}_${variantIndex}` : String(product.id);
+}
+function selectedIndex(product) {
+  return selectedVariants[product.id] ?? 0;
+}
+function selectedPrice(product) {
+  return product.variants ? product.variants[selectedIndex(product)].price : product.price;
+}
+function renderProducts() {
+  const grid = document.getElementById("productsGrid");
+  const search = document.getElementById("searchInput").value.trim().toLowerCase();
+  const products = CONFIG.products.filter(p =>
+    (activeCategory === "Tous" || p.category === activeCategory) &&
+    (p.name.toLowerCase().includes(search) || p.description.toLowerCase().includes(search))
+  );
+
+  if (!products.length) {
+    grid.innerHTML = '<div class="no-products">Aucun produit trouvé.</div>';
+    return;
+  }
+
+  grid.innerHTML = products.map(product => {
+    const hasVariants = Array.isArray(product.variants);
+    const index = selectedIndex(product);
+    const price = selectedPrice(product);
+    const key = productKey(product, index);
+    const quantity = cart[key] || 0;
+    const priceLabel = price === null ? "Prix à compléter" : money(price);
+    const variantHTML = hasVariants ? `
+      <select class="variant-select" aria-label="Choisir l'épaisseur"
+        onchange="changeVariant(${product.id}, this.value)">
+        ${product.variants.map((v, i) => `
+          <option value="${i}" ${i === index ? "selected" : ""}>
+            Épaisseur : ${escapeHTML(v.thickness)}
+          </option>`).join("")}
+      </select>` : "";
+    return `
+      <article class="product-card">
+        <div class="product-image">
+          <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <span style="display:none">${escapeHTML(product.initial || product.name.charAt(0))}</span>
+        </div>
+        <h3>${escapeHTML(product.name)}</h3>
+        <p class="product-description">${escapeHTML(product.description)}</p>
+        ${variantHTML}
+        <div class="price">${priceLabel}</div>
+        <div class="add-controls">
+          <div class="quantity-control">
+            <button aria-label="Diminuer" onclick="adjustProduct(${product.id},-1)">−</button>
+            <span>${quantity}</span>
+            <button aria-label="Augmenter" ${price === null || price <= 0 ? "disabled" : ""}
+              onclick="adjustProduct(${product.id},1)">+</button>
+          </div>
+          <button class="add-btn" ${price === null || price <= 0 ? "disabled" : ""}
+            onclick="addProduct(${product.id})">Ajouter</button>
+        </div>
+      </article>`;
+  }).join("");
+}
+function changeVariant(id, index) {
+  selectedVariants[id] = Number(index);
+  renderProducts();
+}
+
+/* Panier : chaque épaisseur est un article distinct. */
+function addProduct(id) {
+  const product = CONFIG.products.find(p => p.id === id);
+  if (!product) return;
+  const index = selectedIndex(product);
+  const price = selectedPrice(product);
+  if (price === null || price <= 0) {
+    alert("Le prix de cette épaisseur doit être complété avant la commande.");
+    return;
+  }
+  const key = productKey(product, index);
+  cart[key] = (cart[key] || 0) + 1;
+  saveCart();
+  updateCart();
+}
+function adjustProduct(id, amount) {
+  const product = CONFIG.products.find(p => p.id === id);
+  if (!product) return;
+  const key = productKey(product, selectedIndex(product));
+  if (amount > 0) addProduct(id);
+  else if (cart[key]) {
+    cart[key]--;
+    if (cart[key] <= 0) delete cart[key];
+    saveCart();
+    updateCart();
+  }
+}
+function getCartProducts() {
+  return Object.entries(cart).map(([key, quantity]) => {
+    const [idText, variantText] = key.split("_");
+    const product = CONFIG.products.find(p => p.id === Number(idText));
+    if (!product || !Number.isInteger(quantity) || quantity <= 0) return null;
+    const variant = product.variants ? product.variants[Number(variantText)] : null;
+    if (product.variants && !variant) return null;
+    const price = variant ? variant.price : product.price;
+    if (price === null || !Number.isFinite(price) || price <= 0) return null;
+    return {...product, key, quantity, price, thickness:variant ? variant.thickness : null};
+  }).filter(Boolean);
+}
+function getSubtotal() {
+  return getCartProducts().reduce((sum, p) => sum + p.price * p.quantity, 0);
+}
+function removeProduct(key) {
+  if (!cart[key]) return;
+  cart[key]--;
+  if (cart[key] <= 0) delete cart[key];
+  saveCart();
+  updateCart();
+}
+
+/* Livraison */
+function getDeliveryFee() {
+  if (document.getElementById("deliveryMode").value === "pickup") return 0;
+  if (document.getElementById("deliveryZone").value === "city") return CONFIG.delivery.cityFee;
+  return Math.max(0, Number(document.getElementById("fuelFee").value) || 0);
+}
+function updateDelivery() {
+  const pickup = document.getElementById("deliveryMode").value === "pickup";
+  const zone = document.getElementById("deliveryZone").value;
+  document.getElementById("zoneGroup").style.display = pickup ? "none" : "block";
+  document.getElementById("addressGroup").style.display = pickup ? "none" : "block";
+  document.getElementById("fuelGroup").style.display = (!pickup && zone === "outside") ? "block" : "none";
+  document.getElementById("deliveryNote").textContent = pickup
+    ? "Vous récupérerez votre commande directement à la boutique."
+    : zone === "city"
+      ? "Livraison gratuite dans la ville de Ouahigouya."
+      : CONFIG.delivery.outsideMessage;
+  updateCart();
+}
+function updateCart() {
+  const products = getCartProducts();
+  const count = products.reduce((sum, p) => sum + p.quantity, 0);
+  const subtotal = getSubtotal();
+  document.getElementById("cartTotal").textContent = money(subtotal);
+  document.getElementById("cartCount").textContent = `${count} ${count > 1 ? "articles" : "article"}`;
+  document.getElementById("cartItems").innerHTML = products.length ? products.map(p => `
+    <div class="cart-item">
+      <div><h4>${escapeHTML(p.name)}${p.thickness ? " — " + escapeHTML(p.thickness) : ""}</h4>
+      <small>${p.quantity} × ${money(p.price)}</small></div>
+      <div style="text-align:right"><strong style="font-size:13px">${money(p.price * p.quantity)}</strong><br>
+      <button class="remove-btn" onclick="removeProduct('${p.key}')">Retirer un</button></div>
+    </div>`).join("") : '<div class="empty-cart">Votre panier est vide.</div>';
+  const delivery = getDeliveryFee();
+  document.getElementById("subtotal").textContent = money(subtotal);
+  document.getElementById("deliveryCost").textContent = money(delivery);
+  document.getElementById("finalTotal").textContent = money(subtotal + delivery);
+  document.getElementById("checkoutContent").style.display = products.length ? "block" : "none";
+  renderProducts();
+}
+
+/* Ouverture / fermeture du volet panier */
+function openCart() {
+  document.getElementById("overlay").classList.add("show");
+  document.getElementById("drawer").classList.add("show");
+}
+function closeCart() {
+  document.getElementById("overlay").classList.remove("show");
+  document.getElementById("drawer").classList.remove("show");
+}
+
+/* Création du message de commande WhatsApp */
+function sendOrder() {
+  const products = getCartProducts();
+  if (!products.length) { alert("Votre panier est vide ou contient un prix non renseigné."); return; }
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+  const note = document.getElementById("customerNote").value.trim();
+  const mode = document.getElementById("deliveryMode").value;
+  const zone = document.getElementById("deliveryZone").value;
+
+  if (!name || !phone) { alert("Veuillez renseigner votre nom et votre numéro de téléphone."); return; }
+  if (!/^[0-9+\s()-]{8,20}$/.test(phone)) { alert("Veuillez saisir un numéro de téléphone valide."); return; }
+  if (mode === "delivery" && !address) { alert("Veuillez renseigner votre adresse de livraison."); return; }
+
+  const subtotal = getSubtotal();
+  const delivery = getDeliveryFee();
+  const total = subtotal + delivery;
+  const orderNumber = "GES-" + Date.now().toString().slice(-8);
+
+  let message = `*NOUVELLE COMMANDE - ${CONFIG.name}*\n`;
+  message += `Numéro de commande : ${orderNumber}\n\n`;
+  message += `*CLIENT*\nNom : ${name}\nTéléphone : ${phone}\n\n`;
+  message += `*PRODUITS COMMANDÉS*\n`;
+  products.forEach(p => {
+    message += `- ${p.name}${p.thickness ? " (" + p.thickness + ")" : ""} × ${p.quantity} = ${money(p.price * p.quantity)}\n`;
+  });
+  message += `\n*RÉCAPITULATIF*\nSous-total : ${money(subtotal)}\n`;
+  message += `Mode : ${mode === "pickup" ? "Retrait en boutique" : "Livraison"}\n`;
+  if (mode === "delivery") {
+    message += `Zone : ${zone === "city" ? "Ouahigouya" : "Hors de Ouahigouya"}\n`;
+    message += `Adresse : ${address}\n`;
+  }
+  message += `Livraison : ${money(delivery)}\n*TOTAL : ${money(total)}*\n`;
+  if (mode === "delivery" && zone === "outside") {
+    message += `Note : les frais d'essence sont estimatifs et à confirmer avec la boutique.\n`;
+  }
+  if (note) message += `\n*REMARQUE :* ${note}\n`;
+  if (!isShopOpen()) message += `\n*INFORMATION :* La boutique est actuellement fermée. Votre commande sera traitée à la prochaine ouverture.\n`;
+  message += `\nMerci de confirmer cette commande.`;
+
+  const url = "https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message);
+  // Ouvrir WhatsApp dans un nouvel onglet.
+  window.open(url, "_blank", "noopener");
+}
+
+/* Événements et démarrage */
+document.getElementById("searchInput").addEventListener("input", renderProducts);
+document.getElementById("deliveryMode").addEventListener("change", updateDelivery);
+document.getElementById("deliveryZone").addEventListener("change", updateDelivery);
+document.getElementById("fuelFee").addEventListener("input", updateCart);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+renderCategories();
+renderProducts();
+updateStatus();
+updateDelivery();
+updateCart();
+setInterval(updateStatus, 60000);
+</script>
+</body>
+</html>
